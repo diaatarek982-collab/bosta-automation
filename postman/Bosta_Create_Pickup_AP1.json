@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "ff3187b7-5dc1-4c7a-9130-5ac2838cbafd",
+    "name": "Bosta Create Pickup _AP1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38332711"
+  },
+  "item": [
+    {
+      "name": "Create Pickup - Full Headers + Body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is acceptable (200/201/401)\", function(){",
+              "  pm.expect(pm.response.code).to.be.oneOf([200,201,401]);",
+              "});",
+              "",
+              "pm.test(\"Response structure is valid\", function(){",
+              "  const body = pm.response.json();",
+              "  if (pm.response.code === 401) {",
+              "    pm.expect(body.success).to.eql(false);",
+              "  } else {",
+              "    pm.expect(body).to.have.property(\"data\");",
+              "  }",
+              "});",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json, text/plain, */*"
+          },
+          {
+            "key": "accept-language",
+            "value": "en"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://stg-business.bosta.co"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://stg-business.bosta.co/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Google Chrome\";v=\"137\", \"Chromium\";v=\"137\", \"Not/A)Brand\";v=\"24\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "x-device-fingerprint",
+            "value": "1hgtilh"
+          },
+          {
+            "key": "x-device-id",
+            "value": "01JV70TKSFGV9Z1QWEYV3N5APC"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{authToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"businessLocationId\": \"MFqXsoFhxO\", \"contactPerson\": {\"_id\": \"_sCFBrHGi\", \"name\": \"test name\", \"email\": \"amira.mosa+991@bosta.co\", \"phone\": \"+201055592829\"}, \"scheduledDate\": \"2026-06-17\", \"numberOfParcels\": \"3\", \"hasBigItems\": false, \"repeatedData\": {\"repeatedType\": \"One Time\"}, \"creationSrc\": \"Web\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/pickups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "pickups"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://stg-app.bosta.co"
+    },
+    {
+      "key": "authToken",
+      "value": "REPLACE_WITH_VALID_TOKEN"
+    }
+  ]
+}
